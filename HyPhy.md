@@ -18,7 +18,7 @@ The pipeline essentially builds all combinations of `method` + `tree`, running e
 * aBSREL(tree1.nw, tree2.nw, tree3.nw) = aBSREL.tree1, aBSREL.tree2, aBSREL.tree3
 * MEME(tree1.nw, tree2.nw, tree3.nw) = MEME.tree1, MEME.tree2, MEME.tree3
 
-Within each method-process, sequences are analysed using `GNU-parallel` to prevent over-submitting to the HPC-cluster. These analyses can take long times to run, but for the most part users are unlikely to have so many genes OR so many genes WITH high numbers of samples per gene that this approach is likely to become a problem.
+The process for each selection-method uses `GNU-parallel` to feed in alignment files in parallel (where `N-tasks = task.cpus`). This is to  to prevent over-submitting to the HPC-cluster. These analyses can take long times to run, but for the most part users are unlikely to have so many genes OR so many genes WITH high numbers of samples per gene that this approach is likely to become a problem.
 
 *NOTE: All descriptions below are taken from the `HyPhy` website*
 
