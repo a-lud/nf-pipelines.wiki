@@ -12,6 +12,6 @@ The pipeline has been designed with simplicity in mind. How it's implemented sho
 
 ## Pipeline flow
 
-The number of jobs submitted to the cluster is dictated by the product of `alignmen x tree` combinations. If you have many sequences, this will mean many jobs will be submitted to the cluster. The implementation of `CodeML` through `ETE3` means that for each sequence and tree combinations, all user specified models will be run. 
+The number of jobs submitted to the cluster is dictated by the product of `alignment x tree` combinations. If you have many sequences, this will mean many jobs will be submitted to the cluster. The implementation of `CodeML` through `ETE3` means that for each sequence and tree combinations, all user specified models will be run. 
 
 This is nice, as it means we don't have to submit a unique job for each `alignment x tree x model` combination, which would get excessive (fast). However, we are still somewhat limited by the number of alignment files and tree combinations we generate, so consider this before diving into a full 10,000 gene analysis with 15 trees to compare (i.e. 150,000 jobs).
