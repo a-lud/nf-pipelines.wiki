@@ -4,3 +4,4 @@
     * [CodeML](https://github.com/a-lud/nf-pipelines/wiki/CodeML---ETE3-implementation)
     * [HyPhy](https://github.com/a-lud/nf-pipelines/wiki/HyPhy)
     * [Transcriptome curation](https://github.com/a-lud/nf-pipelines/wiki/Trascriptome-Curation)
+    * [Genome Assembly](https://github.com/a-lud/nf-pipelines/wiki/Genome-Assembly)
