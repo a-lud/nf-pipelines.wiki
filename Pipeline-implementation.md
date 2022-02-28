@@ -13,7 +13,7 @@ I've essentially implemented the same approach as the `NF-core` pipelines by usi
 
 The structure of the schema file is (currently) as follows.
 
-```json
+```{json}
 {
     version: "",
     title: "",
