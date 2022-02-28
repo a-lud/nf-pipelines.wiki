@@ -9,3 +9,9 @@ The current version of the `Assembly` pipeline requires *at most* four inputs:
 - `--hic`: Provide the directory path containing Hi-C reads that should be used in the assembly process
 - `--busco_db`: The BUSCO database you wish to use. If your cluster has internet access it can be just the name (`tetrapoda`). Otherwise, provide a directory path to a pre-downloaded database (`/path/to/tetrapoda_odb10`).
 
+## Pipeline overview
+
+Below is an example of how the pipeline progresses (based on the Hi-C version)
+
+![HiFi/Hi-C Assembly pipeline](https://github.com/a-lud/nf-pipelines/blob/master/misc/figures/assembly-flow.png)
+
