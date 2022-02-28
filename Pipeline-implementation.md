@@ -27,7 +27,8 @@ The structure of the schema file is (currently) as follows.
                     type: "<string/integer/boolean/memoryUnit/duration>",
                     format: "<directory-path/file-path>",
                     pattern: <regex>,
-                    nfiles: <int>
+                    nfiles: <int>,
+                    valid: [ ..., ..., ..., ... ],
                     description: "<text>",
                     optional: <boolean>
                 }
@@ -41,7 +42,8 @@ The structure of the schema file is (currently) as follows.
                     type: "<string/integer/boolean/memoryUnit/duration>",
                     format: "<directory-path/file-path>",
                     pattern: <regex>,
-                    nfiles: <int>
+                    nfiles: <int>,
+                    valid: [ ..., ..., ..., ... ],
                     description: "<text>",
                     optional: <boolean>
                 },
@@ -49,7 +51,8 @@ The structure of the schema file is (currently) as follows.
                     type: "<string/integer/boolean/memoryUnit/duration>",
                     format: "<directory-path/file-path>",
                     pattern: <regex>,
-                    nfiles: <int>
+                    nfiles: <int>,
+                    valid: [ ..., ..., ..., ... ],
                     description: "<text>",
                     optional: <boolean>
                 }
@@ -78,7 +81,7 @@ You'll notice that each second-level key has the same `title` and `description` 
 
 ### Argument keys
 
-Once we're at the level of the workflows (or mandatory arguments), we are at the point where we're defining the arguments needed by the sub-workflows. The arguments are usually described with at least three main pieces of information, but can have more if required.
+Once we're at the level of the `workflows` key (or `mandatory` key), we are at the point where we're defining custom arguments. The arguments are usually described with a combination of the following, typically requiring `type`, `description` and `optional`.
 
 - **type**: What is the expected data type for the variable (e.g. 'string', 'int', 'boolean' etc...)
 - **format**: This is a custom field that describes if the input is a file-path or directory-path
@@ -87,3 +90,27 @@ Once we're at the level of the workflows (or mandatory arguments), we are at the
 - **pattern**: A regular expression that is used to match files in user provided paths
 - **nfiles**: The number of files to match and return using `Nextflow` built-in functions
 - **optional**: Boolean as to whether the argument is optional or not
+
+## How the schema is used
+
+The idea is that sub-workflows and their meta-information/arguments are all specified and described in the schema. Consequently, this requires a little bit of forward planning as to what kinds of input your sub-workflows might have. However, if you do this, there is no need to then define arguments in the `nextflow.config` file, or write helper functions specific to each sub-workflow. What we can do is write genrealised parsing functions that traverse the schema, compare the users provided arguments to the schema definitions and either progress or error if they are incorrect. 
+
+Similarly, some quality of life functions, like writing help pages and printing pipeline summaries, can all be built using the information in the schema, rather than requiring the duplication of code and text. Below I've detailed some of the main methods I've written that work with the schema and user provided arguments
+
+### Helper functions: Parsing the schema
+
+Possibly the most important part of the pipeline is the code in the `/lib` directory, especially the `NfSchema.groovy` file. This file contains all the code relating to parsing the schema file to **check** and **validate** all the user provided arguments. I have implemented three main methods in the `NfSchema` class:
+
+1. **checkMandatory**: A method to check that the user has provided the mandatory arguments needed by the implicit workflow. If they haven't, the pipeline will error and exit early.
+2. **checkPipelineArgs**: This method compares the user provided arguments to the argument definitions in the schema. It will error early and intelligently if any argument has been provided incorrectly. 
+3. **checkCluster**: Check that the user has provided a valid run-profile and partition.
+
+These three methods are wrapped in the method
+
+4. **validateParameters**: Wrapper for all three of the above methods
+
+### Helper functions: Help and summaries
+
+The `WorkflowMain.groovy` script contains the code relating to generating the help page, along with printing the pipeline summary information when it is running.
+
+- **help**: The help method simply parses the information from the schema and prints the information to the terminal. The `title` and `descriptions` fields at all the levels of the schema are used to build the sections, with the arguments being pulled from the `arguments` level. Rather than having to write help code for each sub-workflow, the information is all present in one location reducing code written and duplication of text.
