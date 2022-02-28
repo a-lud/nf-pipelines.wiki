@@ -15,3 +15,4 @@ Below is an example of how the pipeline progresses (based on the Hi-C version)
 
 ![HiFi/Hi-C Assembly pipeline](https://github.com/a-lud/nf-pipelines/blob/master/misc/figures/assembly-flow.png)
 
+
