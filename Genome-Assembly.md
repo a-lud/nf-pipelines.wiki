@@ -2,7 +2,7 @@ This sub-workflow is designed around assembling PacBio HiFi sequence reads into 
 
 ## Arguments
 
-The current version of the `Assembly` pipeline requires *at most* four inputs:
+The current version of the `Assembly` pipeline requires the following inputs
 
 ```
 --input string               Directory path containing the HiFi Fastq file/s.
