@@ -42,8 +42,6 @@ To run BUSCO you need to specify a database to use. The Phoenix HPC at Adelaide 
 
 ## Pipeline overview
 
-Below is an example of how the pipeline progresses (based on the Hi-C version)
-
-![HiFi/Hi-C Assembly pipeline](https://github.com/a-lud/nf-pipelines/blob/master/misc/figures/assembly-flow.png)
+<Update flow-diagram>
 
 
