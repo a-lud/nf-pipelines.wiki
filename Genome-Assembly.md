@@ -4,11 +4,13 @@ This sub-workflow is designed around assembling PacBio HiFi sequence reads into 
 
 The current version of the `Assembly` pipeline requires *at most* four inputs:
 
+```
 --input string               Directory path containing the HiFi Fastq file/s.
 --assembly string            Which genome assembly output to analyses. Options: primary, haplotype1, haplotype2, haplotypes, all.
 --hic string                 Directory path containing the Hi-C Fastq files.
 --scaffolder string          Which scaffolding software to use Options: pin_hic, salsa2, all.
 --busco_db string            Directory path to a pre-downloaded BUSCO database.
+```
 
 ## Argument overview
 
