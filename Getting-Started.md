@@ -7,6 +7,9 @@ encounter when getting started.
   - [Sanitize file names](#sanitize-file-names)
   - [Aggregate and compress](#aggregate-and-compress)
 - [Setting up your workspace](#setting-up-your-workspace)
+- [Running the pipeline](#running-the-pipeline)
+  - [Create a job script](#create-a-job-script)
+  - [Run the pipeline from a screen](#run-the-pipeline-from-a-screen)
 <!--te-->
 
 ## Installation
@@ -35,7 +38,8 @@ that is ~1TB in size and has fast I/O. **I recommend that the pipeline and data 
 **similar to this on your own system!** 
 
 The `README` specifies that a working versions of `Nextflow` and `conda` are needed to run these pipelines. It does not matter how these
-are installed (e.g. locally, through a package manager or via modules (EasyBuil)), they just need to be present in your `PATH`.
+are installed (e.g. locally, through a package manager or via modules (EasyBuild)), they just need to be present in your `PATH` when
+you go to run the pipeline.
 
 The pipeline installs software via `conda`, essentially creating self-contained `conda environments` for each process. Rather than
 creating the conda environments every time the pipeline is run, they are stored in a cache directory within the `nf-pipelines` repository.
@@ -44,48 +48,101 @@ environments of varying size (hence the recommendation above to install somewher
 
 ## Running the pipeline
 
-To run the pipeline on your own data, generate a *bash* script with a call to the pipeline (see below).
+Running a Nextflow pipeline is pretty simple. Below I outline how I submit Nextflow jobs to the Phoenix HPC from a bash script running
+in a screen. 
+
+Other compute environments may have different rules on how to run Nextflow jobs. Be sure to check with your HPC team if you are unsure of
+the best appraoch.
+
+### Create a job script
+
+Writing a simple submission script is the easiest way to run Nextflow pipelines (outside of running them directly from the command line).
+Below is an example of a script that runs the `assembly` sub-workflow.
 
 ```bash
 #!/usr/bin/env bash
 
-# Helps to not overwhelm the head node
+# Setting an environment variable for Nextflow
 export NXF_OPTS="-Xms500M -Xmx2G"
 
-# Can ignore this if you have nextflow available from $PATH
-CONDA_BASE=$(conda info --base)
-source "${CONDA_BASE}/etc/profile.d/conda.sh"
-conda activate nextflow-env
-
 ## Pipeline/Directory paths
-PIPE="/home/a1234567/hpcfs/software/nf-pipelines"       # Path to where you cloned this repo on your system
-OUTDIR="/path/to/assembly-test"                         # Parent directory to pipeline output (see call below)
-
-mkdir -p ${DIR}                                         # Make parent directory
+PIPE="/home/a1234567/hpcfs/software/nf-pipelines"
+OUTDIR="/path/to/assembly-test"
 
 # Call to the Nextflow pipeline
 nextflow run ${PIPE}/main.nf \
+    --pipeline 'assembly' \
+    --outdir "${OUTDIR}" \
+    --out_prefix 'filename-out' \
+    -profile 'conda,slurm' \
+    -work-dir "${OUTDIR}/test-work" \
+    -with-notification 'first.last@email' \
+    --hifi '/path/to/hifi/data/dir' \
+    --hic '/path/to/hic/data/dir' \
+    --scaffolder 'salsa2' \
+    --assembly 'primary' \
+    --busco_db '/path/to/busco_db/tetrapoda_odb10' \
+    --partition 'skylakehm' \
+    -resume
+```
+
+The first section of the script defines some Java Virtual Machine (JVM) variables to limit the resources used by Nextflow.
+
+```bash
+# Setting an environment variable for Nextflow
+export NXF_OPTS="-Xms500M -Xmx2G"
+```
+
+Here we are specifying the starting memory pool (`-Xms500M`) and the maximum memory pool allocation (`-Xmx2G`). This prevents `Nextflow` from
+soaking up all the resources on the head-node when we go to run our pipeline.
+
+Next, we define some directory paths.
+
+```bash
+PIPE="/home/a1234567/hpcfs/software/nf-pipelines"
+OUTDIR="/path/to/assembly-test"
+```
+
+The `PIPE` stores the location to where we cloned the pipeline repository. The `OUTDIR` variable
+is where we'd like the pipeline output to go.
+
+Finally, we have the pipeline call. I've commented what each line does below.
+
+```bash
+nextflow run ${PIPE}/main.nf \
+    --pipeline 'assembly' \                             # Which sub-workflow to run (only assembly is supported currently!)
+    --outdir "${OUTDIR}" \                              # Output directory location.
+    --out_prefix 'filename-out' \                       # Name used for output files
     -profile 'conda,slurm' \                            # Conda for software/slurm for hpc execution
     -work-dir "${OUTDIR}/test-work" \                   # Manually specifying working directory location
     -with-notification 'first.last@email' \             # Your email. Will send a nicely formatted run-summary
-    --outdir "${OUTDIR}" \                              # Output directory location. Sub-directories will be made in here
-    --pipeline 'assembly' \                             # Which sub-workflow to run (only assembly is supported currently!)
-    --input '/path/to/hifi/data/dir' \                  # Path to directory containing HIFI FASTQ file
+    --hifi '/path/to/hifi/data/dir' \                   # Path to directory containing HIFI FASTQ file
     --hic '/path/to/hic/data/dir' \                     # Path to directory containing Hi-C FASTQ file
-    --scaffolder 'salsa2'                               # Which scaffolding tool to use
+    --scaffolder 'salsa2' \                             # Which scaffolding tool to use
     --assembly 'primary' \                              # Which Hifiasm output to use throughout the pipeline
     --busco_db '/path/to/busco_db/tetrapoda_odb10' \    # Path to pre-downloaded BUSCO database
     --partition 'skylakehm' \                           # Which HPC partition to submit the job to
     -resume                                             # I leave this in. Resume the pipeline if it fails for some reason
-
-conda deactivate
 ```
 
-I'll typically run this script from a screen environment on the head node.
+**NOTE**: Remove the comments (`#`)if you copy-and-paste from the chunk above. Any white space/comments after the `\` will cause
+errors.
+
+### Run the pipeline from a screen
+
+Now that we have our script ready, we simply need to run it from the head node. Pipelines typically take a long time to complete, so it
+is preferable to run them in the background. If you simply ran the script above from the command line, it'd run fine until you closed your
+terminal, at which point the pipeline would fail and so would the submitted jobs.
+
+My preferred method for background jobs is to use `screen`, but you could easily use the built in Nextflow command `-bg` if you don't mind
+not seeing how your jobs are progressing.
+
+To set up a screen environment on the head node of Phoenix, I run the following commands (again, remove comments if you copy and paste!)
 
 ```bash
-$ screen -S nf-assembly         # This will activate a screen environment
-$ bash nf-assembly.sh           # Run the bash script (e.g. example above)
+cd /path/to/script/dir          # Change into the directory containing our nextflow script
+$ screen -S nf-assembly         # This will activate a screen environment with the name 'nf-assembly'
+$ bash nf-assembly.sh           # Run the bash script
 ```
 
 You should then be greeted by something that looks like the following
@@ -95,6 +152,7 @@ N E X T F L O W  ~  version 21.10.0
 Launching `/home/a1645424/hpcfs/software/nf-pipelines/main.nf` [kickass_poincare] - revision: efba8a88d7
 ---------------------------- mandatory -----------------------------------------
 
+out_prefix                   filename-out
 outdir                       /path/to/assembly-test
 pipeline                     assembly
 partition                    skylakehm
@@ -107,7 +165,7 @@ profile                      conda,slurm
 
 ---------------------------- assembly ------------------------------------------
 
-input
+hifi
  - path                      /path/to/hifi/data/dir
  - pattern                   *.fastq.gz
  - nfiles                    1
@@ -134,11 +192,8 @@ max_time                     3d
 [-        ] process > ASSEMBLY:arima_map_filter_combine                 -
 [-        ] process > ASSEMBLY:arima_dedup_sort                         -
 [-        ] process > ASSEMBLY:matlock_bam2                             -
-[-        ] process > ASSEMBLY:pin_hic                                  -
 [-        ] process > ASSEMBLY:salsa2                                   -
 [-        ] process > ASSEMBLY:busco_salsa2                             -
-[-        ] process > ASSEMBLY:busco_pin_hic                            -
-[-        ] process > ASSEMBLY:assembly_visualiser_pin_hic              -
 [-        ] process > ASSEMBLY:assembly_visualiser_salsa                -
 [0a/46267b] process > ASSEMBLY:kmc (KMC hydmaj)                         [  0%] 0 of 1
 [-        ] process > ASSEMBLY:genomescope                              -
