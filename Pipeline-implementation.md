@@ -7,9 +7,8 @@ I've recently made some significant updates to this repository, so I figured I'd
   - [Second level keys](#second-level-keys)
   - [Argument keys](#argument-keys)
 - [How the schema is used](#how-the-schema-is-used)
-  - [Helper functions](#helper-functions)
-- [Config files](#config-files)
-- [Conda YAML files](#)
+  - [Helper functions: Parsing the schema](#helper-functions-parsing-the-schema)
+  - [Helper functions: Help and summaries](#helper-functions-help-and-summaries)
 <!--te-->
 
 ## Schema File
