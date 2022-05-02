@@ -49,7 +49,7 @@ environments of varying size (hence the recommendation above to install somewher
 ## Running the pipeline
 
 Running a Nextflow pipeline is pretty simple. Below I outline how I submit Nextflow jobs to the Phoenix HPC from a bash script running
-in a screen. 
+in a `screen`. 
 
 Other compute environments may have different rules on how to run Nextflow jobs. Be sure to check with your HPC team if you are unsure of
 the best appraoch.
@@ -103,10 +103,10 @@ PIPE="/home/a1234567/hpcfs/software/nf-pipelines"
 OUTDIR="/path/to/assembly-test"
 ```
 
-The `PIPE` stores the location to where we cloned the pipeline repository. The `OUTDIR` variable
-is where we'd like the pipeline output to go.
+The `PIPE` variable stores the location to where we cloned the pipeline repository. The `OUTDIR` variable
+is where we'd like the output to go. Nextflow will create the output directory if it does not exist already.
 
-Finally, we have the pipeline call. I've commented what each line does below.
+Finally, we have the call to the pipeline. I've commented what each line does below.
 
 ```bash
 nextflow run ${PIPE}/main.nf \
@@ -135,7 +135,7 @@ is preferable to run them in the background. If you simply ran the script above 
 terminal, at which point the pipeline would fail and so would the submitted jobs.
 
 My preferred method for background jobs is to use `screen`, but you could easily use the built in Nextflow command `-bg` if you don't mind
-not seeing how your jobs are progressing.
+not seeing how your jobs are progressing e.g. `nextflow -bg run main.nf ...`.
 
 To set up a screen environment on the head node of Phoenix, I run the following commands (again, remove comments if you copy and paste!)
 
@@ -199,5 +199,25 @@ max_time                     3d
 [-        ] process > ASSEMBLY:genomescope                              -
 ```
 
-Once it looks like everything is running ok, you can exit the screen environment by pressing `ctrl + a + d`. \
-To get back to your screen environment, type `$ screen -r nf-assembly`
+If everything looks to be running ok, you can exit the screen session using the following inputs
+
+```bash
+ctrl + a + d
+```
+
+To list your `screen` environments, you can use the command below.
+
+```bash
+screen -ls
+
+There is a screen on:
+	30903.nf-assembly	(Detached)
+```
+
+This says we have one screen that is in a detached state (i.e. in the background). We can open this screen by
+running the following
+
+
+```bash
+screen -r nf-assembly
+```
