@@ -31,10 +31,15 @@ compress large files to save disk space.
 
 I've written these pipelines to be compatible with the *Phoenix HPC* at Adelaide University. Phoenix users have a `$FAST` partition
 that is ~1TB in size and has fast I/O. **I recommend that the pipeline and data files you intend to use be installed in a location**
-**similar to this!**
+**similar to this on your own system!**
 
 As described in the `README`, the pipeline installs software via `conda`, and the `conda environments` that are created are stored
-in a universal way which is in `/path/to/nf-pipelines/`**nf-conda**`
+in a universal way which is in `/path/to/nf-pipelines/nf-conda`. While the packages that are installed are not huge, `conda` has a tendency
+for bloat, meaning the `nf-conda` cache directory can get large.
+
+The `README` also specifies that a working version of `Nextflow` is needed to run these pipelines. It doesn't matter if you install the
+software locally, through `conda` or through easy-build modules (e.g. on clusters), `nextflow` just needs to be in your `PATH`. Similarly,
+`conda` also needs to be in your `PATH` via any of the same approaches above.
 
 ## Running the pipeline
 
