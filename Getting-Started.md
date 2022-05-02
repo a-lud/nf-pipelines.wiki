@@ -29,9 +29,12 @@ compress large files to save disk space.
 
 ## Setting up your workspace
 
-I've written these pipelines to be compatible with the *Phoenix HPC* at Adelaide University. Phoenix users have a "`$FAST`" partition
+I've written these pipelines to be compatible with the *Phoenix HPC* at Adelaide University. Phoenix users have a `$FAST` partition
 that is ~1TB in size and has fast I/O. **I recommend that the pipeline and data files you intend to use be installed in a location**
-**similar to this!**. 
+**similar to this!**
+
+As described in the `README`, the pipeline installs software via `conda`, and the `conda environments` that are created are stored
+in a universal way which is in `/path/to/nf-pipelines/**nf-conda**`
 
 ## Running the pipeline
 
