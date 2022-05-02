@@ -4,7 +4,10 @@ I've recently made some significant updates to this repository, so I figured I'd
 - [Schema file](#schema-file)
 - [Schema structure](#schema-structure)
   - [Top level keys](#top-level-keys)
-- [Helper functions](#helper-functions)
+  - [Second level keys](#second-level-keys)
+  - [Argument keys](#argument-keys)
+- [How the schema is used](#how-the-schema-is-used)
+  - [Helper functions](#helper-functions)
 - [Config files](#config-files)
 - [Conda YAML files](#)
 <!--te-->
