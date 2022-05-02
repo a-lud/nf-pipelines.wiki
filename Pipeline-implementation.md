@@ -10,6 +10,7 @@ I've recently made some significant updates to this repository, so I figured I'd
   - [Helper functions: Parsing the schema](#helper-functions-parsing-the-schema)
   - [Helper functions: Help and summaries](#helper-functions-help-and-summaries)
 - [Config files](#config-files)
+  - [Profiles](#profiles)
 <!--te-->
 
 ## Schema File
@@ -131,3 +132,16 @@ This workflow has two main configuration files
 
 1. **nextflow.config** - This is the main configuration file present in the project directory.
 2. **conf/base.config** - This is the accessory configuration file that contains process specific variables
+
+### Profiles
+
+The `profile scope` is configured in the `nextflow.config` file. A profile is a set of attributes that are used when that 'profile' is
+selected. This is a way of having multiple configurations in place to enable a pipeline to operate across many different infrastructures.
+
+As this pipeline was built around Adelaide Universities Phoenix HPC, I've implemented three 'profiles'.
+
+1. SLURM: Phoenix uses `SLURM` for job management. As such, I have configured a profile to ensure the pipeline works nicely with the HPC
+job-scheduler. 
+2. Conda: Conda is a simple package manager that can install almost all bioinformatic software. As such, I use it to manage software
+installation for the pipeline to prevent the user from needing to do this.
+3. Standard: This profile is the base form of the pipeline. It would run jobs on the current machine, not requiring any job-scheduler etc...
