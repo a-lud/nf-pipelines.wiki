@@ -1,7 +1,10 @@
 I've recently made some significant updates to this repository, so I figured I'd write a little bit about how I've developed it. Below should be key information regarding:
 
 <!--ts-->
-
+- [Schema file](#schema-file)
+- Helper functions
+- Config files
+- Conda YAML files
 <!--te-->
 
 ## Schema File
