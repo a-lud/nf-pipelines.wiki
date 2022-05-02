@@ -145,3 +145,5 @@ job-scheduler.
 2. Conda: Conda is a simple package manager that can install almost all bioinformatic software. As such, I use it to manage software
 installation for the pipeline to prevent the user from needing to do this.
 3. Standard: This profile is the base form of the pipeline. It would run jobs on the current machine, not requiring any job-scheduler etc...
+
+Other profiles can be easily added for compatible job-management tools, or even cloud environments. Simply make a profile in the `nextflow.config` file with the required attributes and specify the profile at the command line with `-profile <new-profile>`.
