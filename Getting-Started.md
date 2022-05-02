@@ -209,7 +209,11 @@ To list your `screen` environments, you can use the command below.
 
 ```bash
 screen -ls
+```
 
+Which should show something similar to the following (note: your identifier before the name will be different)
+
+```text
 There is a screen on:
 	30903.nf-assembly	(Detached)
 ```
