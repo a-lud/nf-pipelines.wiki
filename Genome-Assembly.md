@@ -6,8 +6,8 @@ The current version of the `Assembly` pipeline requires the following inputs
 
 ```
 --hifi string                Directory path containing the HiFi Fastq file.
---hic string                 Directory path containing the Hi-C Fastq files.
 --assembly string            Which genome assembly output to analyses. Options: primary, haplotype1, haplotype2, haplotypes, all.
+--hic string                 Directory path containing the Hi-C Fastq files.
 --scaffolder string          Which scaffolding software to use Options: pin_hic, salsa2, all.
 --busco_db string            Directory path to a pre-downloaded BUSCO database.
 ```
@@ -16,21 +16,19 @@ The current version of the `Assembly` pipeline requires the following inputs
 
 Below I provide a little more information about each of the arguments above and why they've been chosen/implemented the way they have.
 
-### Input
+### Hifi
 
-The main input to the pipeline is a directory path to the HiFi PacBio reads. These are the foundation to the assembly. This pipeline
-expects **ONE** FASTQ file with all the reads. I could enable multiple different files, but I'd simply merge them before doing any
-work with them.
+The main input to the pipeline is a directory path to the HiFi PacBio reads, which are used for genome assembly and assembly size estimation.
 
 ### Assembly
 
 Hifiasm produces a range of outputs to work with depending on the data that you give it. If you provide HiFi and Hi-C data, it will generate not only the `primary` assembly, but also separate assemblies for `haplotype-1` and `haplotype-2`. These files should contain phased scaffolds/chromosomes, however the *collection* of sequences will be a mix of maternal/paternal sequences e.g. chromosome one is maternal in origin, but chromosome two is paternal in origin. To properly phase the collections of sequences into maternal and paternal files you would require Trio data. 
 
-Anyway, I provide the option to specify which sequence/s you wish to progress with - `primary`, `haplotypes` (both haplotypes), `haplotype1`, `haplotype2` or `all`. Just note: **providing `all` will use a fair bit of disk space. Consider this if you have a quota**.
+I provide the option to specify which sequence/s you wish to progress with - `primary`, `haplotypes` (both haplotypes), `haplotype1`, `haplotype2` or `all`. Just note: **providing `all` will use a fair bit of disk space. Consider this if you have a quota**.
 
 ### Hic
 
-Similar to the `--input` argument, the `--hic` argument just expects a directory path to where the Hi-C files are located.
+Similar to the `--hifi` argument, the `--hic` argument just expects a directory path to where the Hi-C files are located.
 
 ### Scaffolder
 
