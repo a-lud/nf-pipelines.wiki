@@ -9,6 +9,7 @@ I've recently made some significant updates to this repository, so I figured I'd
 - [How the schema is used](#how-the-schema-is-used)
   - [Helper functions: Parsing the schema](#helper-functions-parsing-the-schema)
   - [Helper functions: Help and summaries](#helper-functions-help-and-summaries)
+- [Config files](#config-files)
 <!--te-->
 
 ## Schema File
@@ -120,3 +121,13 @@ These three methods are wrapped in the method
 The `WorkflowMain.groovy` script contains the code relating to generating the help page, along with printing the pipeline summary information when it is running.
 
 - **help**: The help method simply parses the information from the schema and prints the information to the terminal. The `title` and `descriptions` fields at all the levels of the schema are used to build the sections, with the arguments being pulled from the `arguments` level. Rather than having to write help code for each sub-workflow, the information is all present in one location reducing code written and duplication of text.
+
+## Config files
+
+Another important feature to any `Nextflow` pipeline are the `.config` files. In these files are a range of configuration variables
+that assist the execution of the pipeline.
+
+This workflow has two main configuration files
+
+1. **nextflow.config** - This is the main configuration file present in the project directory.
+2. **conf/base.config** - This is the accessory configuration file that contains process specific variables
