@@ -2,9 +2,11 @@ I've recently made some significant updates to this repository, so I figured I'd
 
 <!--ts-->
 - [Schema file](#schema-file)
-- Helper functions
-- Config files
-- Conda YAML files
+- [Schema structure](#schema-structure)
+  - [Top level keys](#top-level-keys)
+- [Helper functions](#helper-functions)
+- [Config files](#config-files)
+- [Conda YAML files](#)
 <!--te-->
 
 ## Schema File
