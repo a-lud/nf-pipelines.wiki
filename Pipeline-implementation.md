@@ -1,6 +1,5 @@
-I've recently made some significant updates to this repository, so I figured I'd write a little bit about how I've developed it. Below should be key information regarding:
-
 <!--ts-->
+- [Introduction](#introduction)
 - [Schema file](#schema-file)
 - [Schema structure](#schema-structure)
   - [Top level keys](#top-level-keys)
@@ -12,6 +11,11 @@ I've recently made some significant updates to this repository, so I figured I'd
 - [Config files](#config-files)
   - [Profiles](#profiles)
 <!--te-->
+
+## Introduction
+
+This page outlines the development process for this project. This is not an exhaustive run-down of every detail, but should provide
+enough insight into how some key features of the pipeline have been developed and what their roles are.
 
 ## Schema File
 
