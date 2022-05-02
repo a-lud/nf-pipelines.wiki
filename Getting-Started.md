@@ -6,6 +6,7 @@ encounter when getting started.
 - [Data preparation](#data-preparation)
   - [Sanitize file names](#sanitize-file-names)
   - [Aggregate and compress](#aggregate-and-compress)
+- [Setting up your workspace](#setting-up-your-workspace)
 <!--te-->
 
 ## Installation
@@ -31,15 +32,15 @@ compress large files to save disk space.
 
 I've written these pipelines to be compatible with the *Phoenix HPC* at Adelaide University. Phoenix users have a `$FAST` partition
 that is ~1TB in size and has fast I/O. **I recommend that the pipeline and data files you intend to use be installed in a location**
-**similar to this on your own system!**
+**similar to this on your own system!** 
 
-As described in the `README`, the pipeline installs software via `conda`, and the `conda environments` that are created are stored
-in a universal way which is in `/path/to/nf-pipelines/nf-conda`. While the packages that are installed are not huge, `conda` has a tendency
-for bloat, meaning the `nf-conda` cache directory can get large.
+The `README` specifies that a working versions of `Nextflow` and `conda` are needed to run these pipelines. It does not matter how these
+are installed (e.g. locally, through a package manager or via modules (EasyBuil)), they just need to be present in your `PATH`.
 
-The `README` also specifies that a working version of `Nextflow` is needed to run these pipelines. It doesn't matter if you install the
-software locally, through `conda` or through easy-build modules (e.g. on clusters), `nextflow` just needs to be in your `PATH`. Similarly,
-`conda` also needs to be in your `PATH` via any of the same approaches above.
+The pipeline installs software via `conda`, essentially creating self-contained `conda environments` for each process. Rather than
+creating the conda environments every time the pipeline is run, they are stored in a cache directory within the `nf-pipelines` repository.
+As such, it is important that you clone the pipeline repository to a location that has sufficient storage to handle multiple conda
+environments of varying size (hence the recommendation above to install somewhere with plenty of space).
 
 ## Running the pipeline
 
