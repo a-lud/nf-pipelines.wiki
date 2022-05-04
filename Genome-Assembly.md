@@ -41,7 +41,7 @@ There are many scaffolding tools out there, however `pin_hic` and `SALSA2` seem 
 
 To run `BUSCO` you need to specify a database to use. The Phoenix HPC at Adelaide University doesn't have internet access on the compute-nodes. Therefore, I've simply required that you download the database you want to use ahead of time and pass its location to this argument.
 
-## Pipeline overview
+## Pipeline schematic
 
 ![](https://github.com/a-lud/nf-pipelines/blob/master/misc/figures/assembly-flow.png?raw=true)
 
