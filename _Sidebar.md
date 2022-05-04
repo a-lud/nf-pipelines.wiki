@@ -1,5 +1,5 @@
 * [Home](https://github.com/a-lud/nf-pipelines/wiki)
 * [Getting started](https://github.com/a-lud/nf-pipelines/wiki/Getting-Started)
-* [Repository overview](https://github.com/a-lud/nf-pipelines/wiki/Repository-Overview)
+* Pipelines
     * [Genome Assembly](https://github.com/a-lud/nf-pipelines/wiki/Genome-Assembly)
 * [Pipeline implementation](https://github.com/a-lud/nf-pipelines/wiki/Pipeline-implementation)
