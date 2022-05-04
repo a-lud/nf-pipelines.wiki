@@ -1,3 +1,17 @@
+<!--ts-->
+- [Introduction](#introduction)
+- [Arguments](#)
+  - [Hifi](#hifi)
+  - [Assembly](#assembly)
+  - [Hic](#hic)
+  - [Scaffolder](#scaffolder)
+  - [BUSCO DB](#busco-db)
+- [Pipeline schematic](#pipeline-schematic)
+- [Output files](#output-files)
+<!--te-->
+
+## Introduction
+
 This sub-workflow is designed around assembling PacBio HiFi sequence reads into high-quality chromosomal assemblies.
 
 ## Arguments
@@ -45,4 +59,6 @@ To run `BUSCO` you need to specify a database to use. The Phoenix HPC at Adelaid
 
 ![](https://github.com/a-lud/nf-pipelines/blob/master/misc/figures/assembly-flow.png?raw=true)
 
+## Output files
 
+The `assembly` sub-workflow has a number of output files that it generates. Below I've listed what to expect from each process.
