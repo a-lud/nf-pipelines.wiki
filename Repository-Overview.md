@@ -18,7 +18,7 @@ The `main.nf` script is what is used by `Nextflow`.
 
 ```bash
 nextflow run main.nf <arguments>
-
+```
 From this script, arguments are checked and sub-workflows are selected.
 
 ## Lib
