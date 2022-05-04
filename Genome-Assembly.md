@@ -43,6 +43,6 @@ To run `BUSCO` you need to specify a database to use. The Phoenix HPC at Adelaid
 
 ## Pipeline overview
 
-![Assembly pipeline flow-diagram](https://github.com/a-lud/nf-pipelines/blob/master/misc/figures/assembly-flow.png?raw=true)
+![](https://github.com/a-lud/nf-pipelines/blob/master/misc/figures/assembly-flow.png?raw=true)
 
 
