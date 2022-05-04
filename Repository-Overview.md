@@ -1,4 +1,46 @@
-The structure of this repository is as follows:
+The structure of the repository is below
+
+```text
+nf-pipelines
+├── main.nf
+├── lib
+├── nextflow.config
+├── conf
+├── bin
+├── nf-modules
+├── nf-workflows
+└── nextflow_schema.json
+```
+
+## Main.nf
+
+The `main.nf` script is what is used by `Nextflow`. 
+
+```bash
+nextflow run main.nf <arguments>
+
+From this script, arguments are checked and sub-workflows are selected.
+
+## Lib
+
+This directory houses two scripts:
+
+- **NfSchema.groovy**: This script is responsible for parsing the `schema` file and checking the input arguments
+- **WorkflowMain.groovy**: This script contains an initialisation function (calls the `NfSchema.groovy` code) and accessory functions.
+
+## Nextflow.config/Conf
+
+The `nextflow.config` file handles 
+
+## Bin
+
+## NF-modules
+
+## NF-workflows
+
+## nextflow.config
+
+##
 
 * This repository: Contains all code involved in kicking off sub-workflows
 * Workflows directory: A git-submodule of pipelines that can be run by the `nf-pipelines` directory
