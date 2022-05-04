@@ -49,7 +49,7 @@ environments of varying size (hence the recommendation above to install somewher
 ## Storage requirements and the 'working directory'
 
 Nextflow pipelines run processes in a working directory (`-workdir /path/to/dir`). When a process finishes, `Nextflow` will handle
-the data based on the [`publishDir` directive][PUBLISHDIR]. I've currently set the pipeline up to use `mode: copy`, which copies the
+the data based on the [`publishDir`][PUBLISHDIR] directive. I've currently set the pipeline up to use `mode: copy`, which copies the
 required output files to the designated output directory (as specified by the user). This means the pipeline essentially uses twice the
 amount of storage needed, as there are two copies of each file: one in the `workdir` and one in the `outdir`. 
 
