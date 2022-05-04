@@ -76,9 +76,9 @@ out_directory
 │       ├── out-prefix-hap1.fa
 │       └── ...
 ├── assembly-scaffold
-│   └── pin_hic-out-prefix-final-hap1
-│       ├── out-prefix-final-hap1.agp
-│       ├── out-prefix-final-hap1.scaffold.fa
+│   └── pin_hic-out-prefix-hap1
+│       ├── out-prefix-hap1.agp
+│       ├── out-prefix-hap1.scaffold.fa
 │       ├── ...
 │       └── juicebox-files
 │           ├── out-prefix-hap1-pin_hic.assembly
