@@ -98,3 +98,6 @@ out_directory
     ├── timeline.html
     └── trace.txt
 ```
+
+The tree diagram above doesn't include every output file, but should give an indication of the output directories and types of files you
+should see in each directory.
