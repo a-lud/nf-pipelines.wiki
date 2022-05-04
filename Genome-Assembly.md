@@ -8,6 +8,7 @@
   - [BUSCO DB](#busco-db)
 - [Pipeline schematic](#pipeline-schematic)
 - [Output files](#output-files)
+  - [Important output notes](#important-output-notes)
 <!--te-->
 
 ## Introduction
@@ -102,7 +103,7 @@ out_directory
 The tree diagram above doesn't include every output file, but should give an indication of the output directories and types of files you
 should see in each directory.
 
-### Output important notes
+### Important output notes
 
 - If you are going to use the [`assembly_assessment`][AA] sub-workflow after editing your assembly in `Juicebox`, **DO NOT RENAME THE** **`.assembly` FILE**. `Juicebox` will create a new `.assembly` file called `<prefix>.review.assembly` that is used by the
 [`assembly_assessment`][AA] workflow. If you change anything about the `<prefix>`, the workflow will not know which genome the
