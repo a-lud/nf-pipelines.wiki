@@ -61,4 +61,39 @@ To run `BUSCO` you need to specify a database to use. The Phoenix HPC at Adelaid
 
 ## Output files
 
-The `assembly` sub-workflow has a number of output files that it generates. Below I've listed what to expect from each process.
+The `assembly` sub-workflow has a number of output files that it generates. Below I've included a tree-schematic of what the output directory
+should look like.
+
+```
+out_direcotry
+├── adapter-removed-reads
+│   ├── out-prefix.filt.fastq.gz
+│   ├── out-prefix.fasta.gz
+│   ├── out-prefix.blocklist
+│   └── out-prefix.stats
+├── assembly-contigs
+│   └── out-prefix
+│       ├── out-prefix-hap1.fa
+│       └── ...
+├── assembly-scaffold
+│   └── pin_hic-out-prefix-final-hap1
+│       ├── out-prefix-final-hap1.agp
+│       ├── out-prefix-final-hap1.scaffold.fa
+│       ├── ...
+│       └── juicebox-files
+│           ├── out-prefix-hap1-pin_hic.assembly
+│           └── out-prefix-hap1-pin_hic.hic
+├── genome-size
+│   └── genomescope-out-prefix
+│       ├── out-prefix_linear_plot.png
+│       ├── out-prefix_summary.txt
+│       └── ...
+├── post-assembly-qc
+│   ├── busco
+│   │   ├── contig-out-prefix-hap1
+│   │   └── scaffold-out-prefix-hap1-pin_hic
+└── reports
+    ├── DAG.svg
+    ├── report.html
+    ├── timeline.html
+    └── trace.txt```
