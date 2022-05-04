@@ -48,7 +48,7 @@ To run `BUSCO` you need to specify a database to use. The Phoenix HPC at Adelaid
 
 ## Pipeline schematic
 
-
+![](https://github.com/a-lud/nf-pipelines/blob/master/misc/figures/assembly_assessment-flow.png?raw=true)
 
 [ASSEMBLY]: https://github.com/a-lud/nf-pipelines/wiki/Genome-Assembly
 [OUTNOTE]: https://github.com/a-lud/nf-pipelines/wiki/Genome-Assembly#important-output-notes
