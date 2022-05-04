@@ -51,14 +51,16 @@ environments of varying size (hence the recommendation above to install somewher
 Nextflow pipelines run processes in a working directory (`-workdir /path/to/dir`). When a process finishes, `Nextflow` will handle
 the data based on the [`publishDir`][PUBLISHDIR] directive. I've currently set the pipeline up to use `mode: copy`, which copies the
 required output files to the designated output directory (as specified by the user). This means the pipeline essentially uses twice the
-amount of storage needed, as there are two copies of each file: one in the `workdir` and one in the `outdir`. 
+amount of storage needed, as there are two copies of each file: one in the `workdir` and one in the `outdir`. Where possible, I've tried to
+remove unneeded outputs in process working directories. However, some files need to be kept for `-resume` functionality in instances where
+the pipeline fails.
 
 At terminating processes (i.e. a process whose output is not consumed by any other downstream process), I've tried to use `mode: move` to
 reduce the redundancy. By default, `Nextflow` uses `mode: symlink`, which isn't bad, but means the actual files you'll want to interact
 with are located in the working directory which can become problematic. 
 
 The main take-away is: **ensure you have plenty of storage space for the pipeline to consume**, as this pipeline will use a lot of it.
-If you're happy with the output of the pipeline, you are welcome to remove the `workdir` once the pipeline has finished and you have
+If you're **happy with the output** of the pipeline, you are welcome to **remove** the `workdir` once the pipeline has finished and you have
 verified that everything has finished successfully.
 
 ## Running the pipeline
