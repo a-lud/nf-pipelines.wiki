@@ -104,7 +104,8 @@ should see in each directory.
 
 ### Output important notes
 
-- If you are going to use the `assembly_assessment` sub-workflow after editing your assembly in `Juicebox`, **DO NOT RENAME THE `.assembly`**
-**FILE**. `Juicebox` will create a new `.assembly` file called `<prefix>.review.assembly` that is used by the `assembly_assessment`
-sub-workflow. If you change anything about the `<prefix>`, the workflow will not know which genome the `review.assembly` belonged to and
-will error.
+- If you are going to use the [`assembly_assessment`][AA] sub-workflow after editing your assembly in `Juicebox`, **DO NOT RENAME THE** **`.assembly` FILE**. `Juicebox` will create a new `.assembly` file called `<prefix>.review.assembly` that is used by the
+[`assembly_assessment`][AA] workflow. If you change anything about the `<prefix>`, the workflow will not know which genome the
+`.review.assembly` belongs to and will error.
+
+[AA]: https://github.com/a-lud/nf-pipelines/wiki/Assembly-Assessment
