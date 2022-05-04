@@ -65,7 +65,7 @@ The `assembly` sub-workflow has a number of output files that it generates. Belo
 should look like.
 
 ```
-out_direcotry
+out_directory
 ├── adapter-removed-reads
 │   ├── out-prefix.filt.fastq.gz
 │   ├── out-prefix.fasta.gz
@@ -96,4 +96,5 @@ out_direcotry
     ├── DAG.svg
     ├── report.html
     ├── timeline.html
-    └── trace.txt```
+    └── trace.txt
+```
