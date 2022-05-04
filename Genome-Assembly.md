@@ -14,11 +14,12 @@ The current version of the `Assembly` pipeline requires the following inputs
 
 ## Argument overview
 
-Below I provide a little more information about each of the arguments above and why they've been chosen/implemented the way they have.
-
 ### Hifi
 
-The main input to the pipeline is a directory path to the HiFi PacBio reads, which are used for genome assembly and assembly size estimation.
+This argument requires a directory path to where the PacBio HiFi reads are located. It is expected that the reads are GZIP FASTQ files (can
+have extensions `*.fastq.gz` or `*.fq.gz`. The reads are used for the primary contig assembly using `hifiasm`, along with genome size
+estimation using `KMC` and `GenomeScope2`. The FASTQ files are also converted to FASTA format for gap-closing in the subsequnt
+`assembly_assessment` sub-workflow.
 
 ### Assembly
 
@@ -28,15 +29,17 @@ I provide the option to specify which sequence/s you wish to progress with - `pr
 
 ### Hic
 
-Similar to the `--hifi` argument, the `--hic` argument just expects a directory path to where the Hi-C files are located.
+Similar to the `--hifi` argument, the `--hic` argument just expects a directory path to where the Hi-C files are located in GZIP FASTQ format.
+These reads are used by `hifiasm` to phase contigs (`hifiasm` does **not** scaffold the contigs) and by the scaffolding tools to convert the
+contigs to chromosomes.
 
 ### Scaffolder
 
-There are many scaffolding tools out there, however `pin_hic` and `SALSA2` seem to be some of the best. The argument `--scaffolder` can take the arguments: `pin_hic`, `salsa2`, `all`. This simply lets you choose which tool to scaffold with, or to use both if you want to compare. From my testing, `pin_hic` seems to be as good as `SALSA2` and works considerably faster while using less disk space.
+There are many scaffolding tools out there, however `pin_hic` and `SALSA2` seem to be some of the best. The argument `--scaffolder` can take the arguments: `pin_hic`, `salsa2`, `all`. This simply lets you choose which tool to scaffold with, or to use both if you want to compare. From my testing, `pin_hic` seems to be as good as `SALSA2` and works considerably faster while using less ram and disk space.
 
 ### BUSCO DB
 
-To run BUSCO you need to specify a database to use. The Phoenix HPC at Adelaide University doesn't have internet access on the compute-nodes. Therefore, I've simply required that you download the database you want to use ahead of time and pass its location to this argument.
+To run `BUSCO` you need to specify a database to use. The Phoenix HPC at Adelaide University doesn't have internet access on the compute-nodes. Therefore, I've simply required that you download the database you want to use ahead of time and pass its location to this argument.
 
 ## Pipeline overview
 
