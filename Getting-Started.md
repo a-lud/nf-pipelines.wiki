@@ -85,6 +85,15 @@ There are a few mandatory arguments that must be passed to `nf-pipeline`.
 
 If these arguments are not provided the pipeline will error early and not run.
 
+### Pipeline arguments
+
+You can bring up the arguments for the pipeline you want to run by using the `--help` command followed by the pipeline
+you want the help page for. Below is an example of calling `--help` for the `assembly` pipeline.
+
+```text
+nextflow run main.nf --help assembly
+```
+
 ### Create a job script
 
 Writing a simple submission script is the easiest way to run Nextflow pipelines (outside of running them directly from the command line).
