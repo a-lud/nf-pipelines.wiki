@@ -53,7 +53,7 @@ Which genome assembly to use throughout the pipeline: `primary`, `haplotypes`, `
 ### length
 
 Whilst HiFi data can produce highly contiguous genome assemblies, there are still many small fragments that can make their way into the
-final assembly. The `length` argument filters the reviewed assembly for sequences longer than `--length.
+final assembly. The `length` argument filters the reviewed assembly for sequences longer than `--length`.
 
 ### BUSCO DB
 
