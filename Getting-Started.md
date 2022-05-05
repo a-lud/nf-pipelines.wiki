@@ -9,6 +9,7 @@ encounter when getting started.
 - [Setting up your workspace](#setting-up-your-workspace)
 - [Running the pipeline](#running-the-pipeline)
   - [Mandatory arguments](#mandatory-arguments)
+  - [Sub-workflow arguments](#sub-workflow-arguments)
   - [Create a job script](#create-a-job-script)
   - [Run the pipeline from a screen](#run-the-pipeline-from-a-screen)
 <!--te-->
@@ -85,7 +86,7 @@ There are a few mandatory arguments that must be passed to `nf-pipeline`.
 
 If these arguments are not provided the pipeline will error early and not run.
 
-### Pipeline arguments
+### Sub-workflow arguments
 
 You can bring up the arguments for the pipeline you want to run by using the `--help` command followed by the pipeline
 you want the help page for. Below is an example of calling `--help` for the `assembly` pipeline.
