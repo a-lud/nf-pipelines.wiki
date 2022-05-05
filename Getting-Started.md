@@ -8,6 +8,7 @@ encounter when getting started.
   - [Aggregate and compress](#aggregate-and-compress)
 - [Setting up your workspace](#setting-up-your-workspace)
 - [Running the pipeline](#running-the-pipeline)
+  - [Mandatory arguments](#mandatory-arguments)
   - [Create a job script](#create-a-job-script)
   - [Run the pipeline from a screen](#run-the-pipeline-from-a-screen)
 <!--te-->
