@@ -71,6 +71,19 @@ in a `screen`.
 Other compute environments may have different rules on how to run Nextflow jobs. Be sure to check with your HPC team if you are unsure of
 the best appraoch.
 
+### Mandatory arguments
+
+There are a few mandatory arguments that must be passed to `nf-pipeline`. 
+
+```text
+--outdir string              Path to the output directory where the results will be saved.
+--out_prefix string          Prefix for output files.
+--pipeline string            Specification of which sub-workflow to run. Options: msa, hyphy, codeml, transcurate, assembly, assembly_assessment, repeat.
+--partition string           Which HPC partition to use Options: skylake, skylakehm, test.
+```
+
+If these arguments are not provided the pipeline will error early and not run.
+
 ### Create a job script
 
 Writing a simple submission script is the easiest way to run Nextflow pipelines (outside of running them directly from the command line).
