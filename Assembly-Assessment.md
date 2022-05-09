@@ -88,9 +88,6 @@ assembly-results/
 │   ├── hydmaj-chromosome-p_ctg_only.bed
 │   ├── hydmaj-chromosome-p_ctg_only.wig
 │   ├── ...
-│   ├── hydmaj-chromosome-p_ctg-to-hifi.spectra-asm.st.png
-│   ├── reads.filt
-│   ├── reads.hist
 │   └── reads.hist.ploidy
 ├──post-assembly-qc/quast/
 │   ├── basic_stats
