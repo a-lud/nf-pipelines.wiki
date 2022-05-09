@@ -65,5 +65,53 @@ To run `BUSCO` you need to specify a database to use. The Phoenix HPC at Adelaid
 
 ## Output files
 
+Below is an overview of what the output directory structure should look like once all the processes have completed.
+
+```text
+assembly-results/
+├──assembly-manual
+│   └── pin_hic
+│        ├── hydmaj-chromosome-p_ctg-pin_hic.fa
+│        ├── ...
+│        └── hydmaj-p_ctg.headers
+├──assembly-gapClosed
+│   └── hydmaj-chromosome-p_ctg
+│       ├── hydmaj-chromosome-p_ctg.fa
+│       ├── ...
+│       └── hydmaj-chromosome-p_ctg.updated_scaff_infos
+├──post-assembly-qc/mosdepth
+│   ├── hydmaj-chromosome-p_ctg.mosdepth.global.dist.txt
+│   ├── hydmaj-chromosome-p_ctg.mosdepth.summary.txt
+│   ├── hydmaj-chromosome-p_ctg.per-base.bed.gz
+│   └── hydmaj-chromosome-p_ctg.per-base.bed.gz.csi
+├──post-assembly-qc/merqury/
+│   ├── hydmaj-chromosome-p_ctg_only.bed
+│   ├── hydmaj-chromosome-p_ctg_only.wig
+│   ├── ...
+│   ├── hydmaj-chromosome-p_ctg-to-hifi.spectra-asm.st.png
+│   ├── reads.filt
+│   ├── reads.hist
+│   └── reads.hist.ploidy
+├──post-assembly-qc/quast/
+│   ├── basic_stats
+│   │   ├── cumulative_plot.png
+│   │   ├── ...
+│   │   └── Nx_plot.png
+│   ├── quast.log
+│   ├── ...
+│   └── transposed_report.txt
+└──post-assembly-qc/busco/
+    ├── busco_figure.png
+    ├── gapfilled-hydmaj-chromosome-hap1
+    │   ├── logs
+    │   ├── run_tetrapoda_odb10
+    │   └── short_summary.specific.tetrapoda_odb10.gapfilled-hydmaj-chromosome-hap1.txt
+    ├── gapfilled-hydmaj-chromosome-hap2
+    │   ├── logs
+    │   ├── run_tetrapoda_odb10
+    │   └── short_summary.specific.tetrapoda_odb10.gapfilled-hydmaj-chromosome-hap2.txt
+    └── gapfilled-hydmaj-chromosome-p_ctg
+```
+
 [ASSEMBLY]: https://github.com/a-lud/nf-pipelines/wiki/Genome-Assembly
 [OUTNOTE]: https://github.com/a-lud/nf-pipelines/wiki/Genome-Assembly#important-output-notes
