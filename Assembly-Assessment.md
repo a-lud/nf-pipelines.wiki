@@ -29,6 +29,10 @@ The current version of the `assembly_assessment` pipeline requires the following
 --busco_db string            Directory path to a pre-downloaded BUSCO database.
 ```
 
+**NOTE**: There is a `busco_plot` process that plots all `BUSCO` results on a single figure (contig, scaffold, gap-filled). If you would like
+the contig and scaffold results to be in the figure, you'll need to **set the mandatory argument `--outdir` to the same location as**
+**specified in the `assembly` pipeline**.
+
 ## Arguments overview
 
 ### Reviewed assembly
