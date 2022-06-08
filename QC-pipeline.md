@@ -78,6 +78,7 @@ I recommend setting this to around half the expected length.
 
 ## Pipeline schematic
 
+![](https://github.com/a-lud/nf-pipelines/blob/master/misc/figures/qc-flow.png)
 
 ## Output files
 
