@@ -68,6 +68,10 @@ These are both fast, proven alignment tools that are suitable to most data-types
 
 Specify a minimum mapping quality threshold that alignments must meet.
 
+## Pipeline schematic
+
+![](https://github.com/a-lud/nf-pipelines/blob/master/misc/figures/alignment.png?raw=true)
+
 [bwa2]: https://github.com/bwa-mem2/bwa-mem2
 [mm2]: https://github.com/lh3/minimap2
 [mosd]: https://github.com/brentp/mosdepth
