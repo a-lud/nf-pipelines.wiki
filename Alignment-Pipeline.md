@@ -45,6 +45,16 @@ Provide the file path to a CSV file that contains two columns (without column na
 
 The pipeline will search the `seqdir` for files that match the basename you provide and create a data-channel.
 
+An example of the CSV file is shown below
+
+```text
+sample-AA,/home/a1645424/al/hydrophis-major/hydmaj-chromosome/reference-1.fa
+sample-BB,/home/a1645424/al/hydrophis-major/hydmaj-chromosome/reference-2.fa
+sample-CC,/home/a1645424/al/hydrophis-major/hydmaj-chromosome/reference-3.fa
+```
+
+Where `sample-AA` would match a file with the following extension - `sample-AA_R?.fastq.gz`
+
 ### platform
 
 Provide the sequencing platform the sequence data was generated on so it can be added to the BAM read-group.
