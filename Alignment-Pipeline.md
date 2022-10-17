@@ -7,6 +7,7 @@
     - [platform](#platform)
     - [Aligner](#aligner)
     - [Mapq](#mapq)
+  - [Pipeline schematic](#pipeline-schematic)
 <!--te-->
 
 # Introduction
