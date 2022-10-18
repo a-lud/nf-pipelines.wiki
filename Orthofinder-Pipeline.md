@@ -86,9 +86,7 @@ complettion. However, if you'd rather have `OrthoFinder` finish after generating
 
 ## Pipeline schematic
 
-<p align="center">
-  <img src="[http://some_place.com/image.png](https://github.com/a-lud/nf-pipelines/blob/master/misc/figures/orthofinder-flow.png?raw=true)" />
-</p>
+![](https://github.com/a-lud/nf-pipelines/blob/master/misc/figures/orthofinder-flow.png?raw=true)
 
 [orth]: https://github.com/davidemms/OrthoFinder
 [agat]: https://github.com/NBISweden/AGAT
