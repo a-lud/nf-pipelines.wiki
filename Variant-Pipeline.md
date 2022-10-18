@@ -121,6 +121,7 @@ e.g.
 
 ## Pipeline schematic
 
+![](https://github.com/a-lud/nf-pipelines/blob/master/misc/figures/variant-flow.png?raw=true)
 
 
 
