@@ -21,7 +21,7 @@ models implemented in `ETE3`. That is to say, I have accessory functions that kn
 output from the default, common model-comparisons that `ETE3` has specified, but will fail with anything
 more unique.
 
-This pipeline also has the functionality to perform drop-out analyses as discussed by [Kowalczyk][drp] et al., 2021. This is a method whereby a Branch-Site model is run using a *foreground* lineage, within
+This pipeline also has the functionality to perform drop-out analyses as discussed by [Kowalczyk et al., 2021][drp]. This is a method whereby a Branch-Site model is run using a *foreground* lineage, within
 which positive selection can occur ($\omega\gt1$). Branch-Site models in the PAML package fix $\omega$ in
 non-foreground branches to $\omega=1$, meaning if positive selection was occurring on a background branch,
 the Branch-Site test would not report it.
@@ -68,3 +68,7 @@ make them (valid comparisons againt taken from the `ETE3` documentation).
 ### Dropout
 
 The `--dropout` argument is simply a flag that dictates if a dropout analysis should be run or not.
+
+[paml]: https://github.com/abacus-gene/paml
+[ete]: https://github.com/etetoolkit/ete
+[drp]: https://www.biorxiv.org/content/10.1101/2021.10.26.465984v1.full
