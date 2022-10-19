@@ -69,6 +69,10 @@ make them (valid comparisons againt taken from the `ETE3` documentation).
 
 The `--dropout` argument is simply a flag that dictates if a dropout analysis should be run or not.
 
+## Pipeline schematic
+
+![](https://github.com/a-lud/nf-pipelines/blob/master/misc/figures/codeml-flow.png?raw=true)
+
 [paml]: https://github.com/abacus-gene/paml
 [ete]: https://github.com/etetoolkit/ete
 [drp]: https://www.biorxiv.org/content/10.1101/2021.10.26.465984v1.full
