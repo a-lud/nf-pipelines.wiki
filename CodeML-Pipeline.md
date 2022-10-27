@@ -21,8 +21,9 @@ models implemented in `ETE3`. That is to say, I have accessory functions that kn
 output from the default, common model-comparisons that `ETE3` has specified, but will fail with anything
 more unique.
 
-This pipeline also has the functionality to perform drop-out analyses as discussed by [Kowalczyk et al., 2021][drp]. This is a method whereby a Branch-Site model is run using a *foreground* lineage, within
-which positive selection can occur ($\omega\gt1$). Branch-Site models in the PAML package fix $\omega$ in
+This pipeline also has the functionality to perform drop-out analyses as discussed by [Kowalczyk et al., 2021][drp].
+This is a method whereby a Branch-Site model is run using a *foreground* lineage, within
+which positive selection can occur ( $\omega\gt1$ ). Branch-Site models in the PAML package fix $\omega$ in
 non-foreground branches to $\omega=1$, meaning if positive selection was occurring on a background branch,
 the Branch-Site test would not report it.
 
