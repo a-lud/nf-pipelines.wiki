@@ -8,5 +8,7 @@
     * [Variants](https://github.com/a-lud/nf-pipelines/wiki/Variant-Pipeline)
     * [Orthofinder](https://github.com/a-lud/nf-pipelines/wiki/Orthofinder-Pipeline)
     * [CodeML](https://github.com/a-lud/nf-pipelines/wiki/CodeML-Pipeline)
-    * [HyPhy](https://github.com/a-lud/nf-pipelines/wiki/HyPhy)
+    * HyPhy
+        * [HyPhy](https://github.com/a-lud/nf-pipelines/wiki/HyPhy)
+        * [HyPhy-analyses](https://github.com/a-lud/nf-pipelines/wiki/HyPhy-Analyses
 * [Pipeline implementation](https://github.com/a-lud/nf-pipelines/wiki/Pipeline-implementation)
