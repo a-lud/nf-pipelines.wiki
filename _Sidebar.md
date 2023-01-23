@@ -10,5 +10,5 @@
     * [CodeML](https://github.com/a-lud/nf-pipelines/wiki/CodeML-Pipeline)
     * HyPhy
         * [HyPhy](https://github.com/a-lud/nf-pipelines/wiki/HyPhy)
-        * [HyPhy-analyses](https://github.com/a-lud/nf-pipelines/wiki/HyPhy-Analyses
+        * [HyPhy-analyses](https://github.com/a-lud/nf-pipelines/wiki/HyPhy-Analyses)
 * [Pipeline implementation](https://github.com/a-lud/nf-pipelines/wiki/Pipeline-implementation)
